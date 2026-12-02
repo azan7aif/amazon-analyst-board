@@ -372,11 +372,14 @@ Categories: {sorted(df['category'].unique().tolist())}
 Regions: {sorted(df['region'].unique().tolist())}
 Products: {sorted(df['product'].unique().tolist())[:60]}
 Dates run from {df['date'].min():%Y-%m-%d} to {df['date'].max():%Y-%m-%d}.
+The latest date in the data is {df['date'].max():%Y-%m-%d}. Treat "today", "yesterday" and "latest" as that date, and resolve "last week" or "last month" relative to it.
+For a request to analyse one day, set date_from and date_to to that day, group_by ["product"] or ["region"], and chart "bar".
+The user may write in English, Hindi or Hinglish. Understand all of them and never refuse because of the language.
 Schema: {{"group_by": [any of {GROUP_COLS}], "metrics": [any of {METRICS}], "filters": {{"category": [], "product": [], "region": []}}, "date_from": "YYYY-MM-DD or null", "date_to": "YYYY-MM-DD or null", "sort_by": "column or null", "ascending": false, "top_n": 20, "chart": "line|bar|pie|scatter|none", "x": "column", "y": "column", "color": "column or null"}}
 Use group_by "month" or "week" for trends over time. Use only values listed above. If the request cannot be answered from this data, reply {{"error": "short reason"}}."""
 
 ANALYST_PROMPT = ("You are a concise e-commerce data analyst. Using only the table provided, answer the request in 3 to 5 sentences "
-                  "with specific numbers and one practical suggestion. Plain text, no headings.")
+                  "with specific numbers and one practical suggestion. Plain text, no headings. Reply in the same language the user wrote in (English, Hindi or Hinglish).")
 
 
 def run_plan(data: pd.DataFrame, plan: dict) -> pd.DataFrame:
